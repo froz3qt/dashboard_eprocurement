@@ -1,0 +1,137 @@
+{% extends "layout.html" %}
+{% block title %}Profil Saya{% endblock %}
+{% block content %}
+
+<style>
+    .profile-header-card {
+        background: linear-gradient(135deg, #00529C 0%, #003D75 100%);
+        color: #ffffff;
+        border-radius: 12px;
+        padding: 35px;
+        border: none;
+        margin-bottom: 30px;
+    }
+    .profile-detail-card {
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 82, 156, 0.05);
+        padding: 30px;
+        border: none;
+    }
+    .info-label {
+        font-size: 13px;
+        color: #64748B;
+        text-uppercase: true;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+    }
+    .info-value {
+        font-size: 16px;
+        color: #1E293B;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+    .avatar-upload-box {
+        width: 130px;
+        height: 130px;
+        background-color: #F1F5F9;
+        border: 3px solid #FFFFFF;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 42px;
+        font-weight: 800;
+        color: #00529C;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        overflow: hidden;
+    }
+    .avatar-upload-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+</style>
+
+<div class="container mt-4">
+    
+    <!-- Flash Messages Notifikasi Sukses Unggah Foto -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-success alert-dismissible fade show shadow-sm mb-4" role="alert" style="border-radius: 8px;">
+            <i class="fas fa-check-circle me-2"></i>{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <!-- Bagian Atas: Header Profil Ringkas -->
+    <div class="card profile-header-card shadow">
+        <div class="d-flex flex-column flex-sm-row align-items-center gap-4">
+            <div class="avatar-upload-box">
+                <!-- Jika kolom address berisi path gambar, tampilkan fotonya. Jika tidak, tampilkan inisial[cite: 1] -->
+                {% if emp[3] and emp[3].startswith('static/') %}
+                    <img src="{{ url_for('static', filename=emp[3].replace('static/', '')) }}" alt="Profile Picture">
+                {% else %}
+                    {{ emp[1][:2]|upper }}
+                {% endif %}
+            </div>
+            <div class="text-center text-sm-start">
+                <h2 class="fw-bold mb-1">{{ emp[1] }}</h2>
+                <p class="mb-2 opacity-75" style="font-size: 16px;"><i class="fas fa-briefcase me-2"></i>{{ emp[4] }}</p>
+                <span class="badge bg-white text-primary fw-bold px-3 py-2" style="font-size: 12px;">ID Karyawan: #{{ emp[0] }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bagian Bawah: Informasi Detail & Manajemen Berkas -->
+    <div class="row g-4">
+        <div class="col-md-7">
+            <div class="card profile-detail-card shadow-sm">
+                <h5 class="fw-bold mb-4" style="color: #00529C;"><i class="fas fa-id-card me-2"></i>Biodata Resmi Karyawan</h5>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="info-label">Nama Lengkap</div>
+                        <div class="info-value">{{ emp[1] }}</div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="info-label">Nomor ID Pegawai (PK)</div>
+                        <div class="info-value">EMP-00{{ emp[0] }}</div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="info-label">Jabatan Struktural</div>
+                        <div class="info-value">{{ emp[4] }}</div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="info-label">Unit Kerja / Kelas</div>
+                        <div class="info-value">{{ emp[5] }}</div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="info-label">Nomor Kontak Gawai</div>
+                        <div class="info-value">{{ emp[2] if emp[2] else 'Belum ditentukan' }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="card profile-detail-card shadow-sm">
+                <h5 class="fw-bold mb-3" style="color: #00529C;"><i class="fas fa-camera me-2"></i>Perbarui Foto Profil</h5>
+                <p class="text-muted mb-4" style="font-size: 13px;">Unggah dokumen gambar digital (.jpg, .png) untuk mengganti inisial ikon avatar pada navigasi sistem.</p>
+                
+                <form method="POST" action="{{ url_for('profile') }}" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <input class="form-control" type="file" name="profile_pic" accept="image/*" required style="border-radius: 6px;">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 fw-bold" style="background-color: #00529C; border-radius: 6px;">
+                        <i class="fas fa-upload me-2"></i>Unggah Berkas Baru
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

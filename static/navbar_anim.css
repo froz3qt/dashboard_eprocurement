@@ -1,0 +1,45 @@
+/* ========================================================
+   NAVBAR_ANIM.CSS - PLATFORM E-PROCUREMENT AHP
+   ======================================================== */
+
+/* Pengaturan dasar & penyamaan warna putih pekat untuk seluruh menu navbar */
+.navbar-custom .navbar-brand,
+.navbar-custom .nav-link,
+.navbar-custom .dropdown-toggle {
+  color: #ffffff !important;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10px;
+  padding: 8px 14px !important;
+  box-sizing: border-box;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+/* Efek animasi membesar saat kursor mouse diarahkan (hover) */
+.navbar-custom .navbar-brand:hover,
+.navbar-custom .nav-link:hover,
+.navbar-custom .dropdown-toggle:hover {
+  transform: scale(1.10);
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #ffffff !important;
+  box-shadow: 0 4px 15px rgba(15, 37, 87, 0.25);
+}
+
+/* Efek transisi saat tombol menu ditekan/klik (active) */
+.navbar-custom .navbar-brand:active,
+.navbar-custom .nav-link:active,
+.navbar-custom .dropdown-toggle:active {
+  transform: scale(0.98);
+}
+
+/* Efek animasi pada daftar item di dalam dropdown Menu Aksi */
+.navbar-custom .dropdown-menu .dropdown-item {
+  border-radius: 6px;
+  transition: all 0.25s ease;
+}
+
+.navbar-custom .dropdown-menu .dropdown-item:hover {
+  transform: translateX(4px) scale(1.02);
+  background-color: #F4F6F9;
+  color: #183A82;
+}

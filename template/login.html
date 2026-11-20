@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - E-Procurement</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #EEF2F6 0%, #E2E8F0 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* --- KEYFRAMES ANIMASI --- */
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(25px) scale(0.98);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(146, 193, 48, 0.5);
+            }
+            70% {
+                transform: scale(1);
+                box-shadow: 0 0 0 18px rgba(146, 193, 48, 0);
+            }
+            100% {
+                transform: scale(0.95);
+                box-shadow: 0 0 0 0 rgba(146, 193, 48, 0);
+            }
+        }
+
+        @keyframes bgPan {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Container Card Utama */
+        .login-wrapper {
+            background-color: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 25px 60px rgba(24, 58, 130, 0.14);
+            max-width: 980px;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            min-height: 580px;
+            animation: cardEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* SISI KIRI: Gambar Logistik + Animasi */
+        .left-banner {
+            width: 50%;
+            position: relative;
+            background-image: linear-gradient(135deg, rgba(24, 58, 130, 0.88) 0%, rgba(12, 32, 77, 0.94) 100%), 
+                              url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1000&q=80');
+            background-size: 115% 115%;
+            background-position: center;
+            animation: bgPan 18s ease-in-out infinite;
+            color: #ffffff;
+            padding: 50px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        /* Ornamen Lingkaran Dekoratif Bergerak di Sisi Kiri */
+        .left-banner::before,
+        .left-banner::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(146, 193, 48, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+            pointer-events: none;
+        }
+        .left-banner::before {
+            width: 280px;
+            height: 280px;
+            top: -80px;
+            left: -80px;
+            animation: floatSlow 7s ease-in-out infinite;
+        }
+        .left-banner::after {
+            width: 220px;
+            height: 220px;
+            bottom: -60px;
+            right: -60px;
+            background: radial-gradient(circle, rgba(223, 32, 40, 0.16) 0%, rgba(255, 255, 255, 0) 70%);
+            animation: floatSlow 9s ease-in-out infinite reverse;
+        }
+
+        .banner-icon-box {
+            width: 76px;
+            height: 76px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #92C130;
+            margin-bottom: 24px;
+            animation: floatSlow 4s ease-in-out infinite, pulseRing 3s infinite;
+            z-index: 2;
+        }
+
+        .banner-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 26px;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+            z-index: 2;
+        }
+
+        .banner-desc {
+            font-size: 14px;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.85);
+            max-width: 360px;
+            margin: 0;
+            z-index: 2;
+        }
+
+        .accent-bar {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, #92C130, #DF2028, #92C130);
+            background-size: 200% auto;
+            border-radius: 10px;
+            margin: 22px auto;
+            animation: bgPan 3s linear infinite;
+            z-index: 2;
+        }
+
+        /* SISI KANAN: Kotak Form Login */
+        .right-form {
+            width: 50%;
+            padding: 55px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #ffffff;
+        }
+
+        .stagger-1 { animation: slideInRight 0.5s ease-out 0.15s both; }
+        .stagger-2 { animation: slideInRight 0.5s ease-out 0.25s both; }
+        .stagger-3 { animation: slideInRight 0.5s ease-out 0.35s both; }
+        .stagger-4 { animation: slideInRight 0.5s ease-out 0.45s both; }
+
+        .brand-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            color: #183A82;
+            text-align: center;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        .brand-subheading {
+            font-size: 14px;
+            color: #6B7280;
+            text-align: center;
+            margin-bottom: 36px;
+            font-weight: 400;
+        }
+
+        .form-label-custom {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 600;
+            font-size: 13.5px;
+            color: #1F2937;
+            margin-bottom: 8px;
+        }
+
+        .forgot-link {
+            font-size: 13px;
+            font-weight: 500;
+            color: #183A82;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .forgot-link:hover {
+            color: #DF2028;
+            text-decoration: underline;
+        }
+
+        /* Input Field Melengkung (Pill Shape) */
+        .input-pill-group {
+            position: relative;
+            margin-bottom: 22px;
+        }
+
+        .input-pill-group i.input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9CA3AF;
+            font-size: 15px;
+            transition: all 0.25s ease;
+            z-index: 5;
+        }
+
+        .form-control-pill {
+            width: 100%;
+            padding: 13px 22px 13px 48px;
+            border-radius: 50px;
+            border: 1.5px solid #D1D5DB;
+            font-size: 14px;
+            color: #111827;
+            background-color: #FAFAFA;
+            transition: all 0.25s ease;
+        }
+
+        .form-control-pill:hover {
+            border-color: #9CA3AF;
+            background-color: #ffffff;
+        }
+
+        .form-control-pill:focus {
+            outline: none;
+            background-color: #ffffff;
+            border-color: #183A82;
+            box-shadow: 0 0 0 4px rgba(24, 58, 130, 0.12);
+            transform: translateY(-1px);
+        }
+
+        .input-pill-group:focus-within i.input-icon {
+            color: #183A82;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* Tombol Login Melengkung dengan Efek Kilau (Shine) */
+        .btn-login-pill {
+            position: relative;
+            overflow: hidden;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #183A82;
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 15px;
+            letter-spacing: 0.3px;
+            padding: 14px;
+            border-radius: 50px;
+            width: 100%;
+            border: none;
+            margin-top: 10px;
+            box-shadow: 0 8px 20px rgba(24, 58, 130, 0.22);
+            transition: all 0.3s ease;
+        }
+
+        .btn-login-pill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.25) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-25deg);
+            transition: all 0.6s ease;
+        }
+
+        .btn-login-pill:hover {
+            background-color: #112A61;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(24, 58, 130, 0.32);
+        }
+
+        .btn-login-pill:hover::before {
+            left: 140%;
+        }
+
+        .btn-login-pill:active {
+            transform: translateY(0);
+        }
+
+        /* Responsif Mobile */
+        @media (max-width: 768px) {
+            .login-wrapper {
+                flex-direction: column;
+                min-height: auto;
+            }
+            .left-banner {
+                display: none;
+            }
+            .right-form {
+                width: 100%;
+                padding: 40px 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-wrapper">
+        
+        <!-- BAGIAN KIRI: Gambar Logistik + Animasi -->
+        <div class="left-banner">
+            <div class="banner-icon-box">
+                <i class="fa-solid fa-boxes-packing"></i>
+            </div>
+            <h3 class="banner-title">Smart Procurement &<br>Supply Chain</h3>
+            <div class="accent-bar"></div>
+            <p class="banner-desc">
+                Optimalkan keputusan pengadaan dan penentuan bobot kriteria evaluasi vendor secara objektif, transparan, dan terukur menggunakan metode Analytical Hierarchy Process (AHP).
+            </p>
+        </div>
+
+        <!-- BAGIAN KANAN: Kotak Form Login -->
+        <div class="right-form">
+            <div class="stagger-1">
+                <h1 class="brand-heading">E-PROCUREMENT</h1>
+            </div>
+
+            <!-- Notifikasi Flash jika Username / Password salah -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show rounded-pill px-4 py-2 mb-4" role="alert" style="font-size: 13px;">
+                            <i class="fa-solid fa-circle-exclamation me-1"></i> {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="padding: 11px 16px;"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="/login" method="POST" id="loginForm">
+                <!-- Field Username -->
+                <div class="stagger-2">
+                    <label for="username" class="form-label-custom">Username</label>
+                    <div class="input-pill-group">
+                        <i class="fa-solid fa-user input-icon"></i>
+                        <input type="text" class="form-control-pill" id="username" name="username" required autofocus>
+                    </div>
+                </div>
+
+                <!-- Field Password + Forgot Password -->
+                <div class="stagger-3">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <label for="password" class="form-label-custom">Password</label>
+                        <a href="#" class="forgot-link mb-2">Forgot password?</a>
+                    </div>
+                    <div class="input-pill-group">
+                        <i class="fa-solid fa-lock input-icon"></i>
+                        <input type="password" class="form-control-pill" id="password" name="password" required>
+                    </div>
+                </div>
+
+                <!-- Tombol Login -->
+                <div class="stagger-4">
+                    <button type="submit" class="btn-login-pill" id="btnSubmit">
+                        <span id="btnText">Login</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script Interaksi Loading saat Tombol Login Diklik -->
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function() {
+            const btn = document.getElementById('btnSubmit');
+            const btnText = document.getElementById('btnText');
+            btn.style.pointerEvents = 'none';
+            btn.style.opacity = '0.85';
+            btnText.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin me-2"></i> Memproses...';
+        });
+    </script>
+</body>
+</html>

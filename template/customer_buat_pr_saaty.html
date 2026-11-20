@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembobotan Kriteria & Subkriteria Saaty - E-Procurement</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='navbar_anim.css') }}">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8F9FA; color: #333; }
+        .navbar-custom { background-color: #183A82; padding: 15px 20px; }
+        .navbar-brand { font-size: 20px; font-weight: 800; color: #ffffff !important; }
+        .nav-link { color: #ffffff !important; font-weight: 600; font-size: 15px; }
+        .dropdown-menu { border: none; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .dropdown-item { font-weight: 500; font-size: 14px; padding: 10px 20px; }
+        .dropdown-header { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #9ca3af; }
+        .main-content { padding: 40px 20px; max-width: 1050px; margin: 0 auto; }
+        .custom-card { background: white; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); padding: 28px; margin-bottom: 24px; border-top: 4px solid #183A82; }
+        .sub-card { border-top-color: #92C130; }
+        .pair-row { background-color: #F8F9FA; border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; border: 1px solid #e9ecef; }
+        .sub-badge-left { background-color: #183A82; color: white; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; display: inline-block; text-align: left; width: 100%; }
+        .sub-badge-right { background-color: #92C130; color: white; border-radius: 8px; padding: 8px 12px; font-size: 13px; font-weight: 600; display: inline-block; text-align: left; width: 100%; }
+    </style>
+</head>
+<body>
+
+    {% include 'navbar.html' %}
+
+    <div class="main-content">
+        <div class="mb-4">
+            <span class="badge bg-success px-3 py-1 mb-2" style="background-color: #92C130 !important;">Halaman 2 dari 2</span>
+            <h4 class="fw-bold mb-1" style="color: #183A82;">Perbandingan Berpasangan Kriteria & Subkriteria (Skala Saaty 1–9)</h4>
+            <p class="text-muted mb-0">Pengajuan PR: <strong>{{ draft['judul_pengadaan'] }}</strong> ({{ draft['unit_pemohon'] }})</p>
+        </div>
+
+        <form action="/customer/buat-pr/saaty" method="POST">
+            <!-- BAGIAN 1: PERBANDINGAN ANTAR KRITERIA UTAMA (C1 - C5) -->
+            <div class="custom-card">
+                <h5 class="fw-bold mb-1" style="color: #183A82;">
+                    <i class="fa-solid fa-layer-group me-2"></i>Bagian 1: Perbandingan Antar Kriteria Utama (C1 – C5)
+                </h5>
+                <p class="text-muted small mb-4">Tentukan tingkat kepentingan antar kriteria utama sesuai kebutuhan pengadaan unit Anda.</p>
+
+                {% set n = kriteria_list|length %}
+                {% for i in range(n) %}
+                    {% for j in range(i + 1, n) %}
+                    <div class="pair-row">
+                        <div class="row align-items-center g-3">
+                            <div class="col-md-3 text-md-end">
+                                <span class="badge bg-primary px-3 py-2" style="background-color: #183A82 !important;">
+                                    {{ kriteria_list[i]['kode'] }} {{ kriteria_list[i]['nama'] }}
+                                </span>
+                            </div>
+                            <div class="col-md-6">
+                                <select name="saaty_k_{{ i }}_{{ j }}" class="form-select text-center fw-semibold" required>
+                                    <option value="9">9 - {{ kriteria_list[i]['kode'] }} {{ kriteria_list[i]['nama'] }} Mutlak Lebih Penting</option>
+                                    <option value="7">7 - {{ kriteria_list[i]['kode'] }} {{ kriteria_list[i]['nama'] }} Sangat Lebih Penting</option>
+                                    <option value="5">5 - {{ kriteria_list[i]['kode'] }} {{ kriteria_list[i]['nama'] }} Lebih Penting</option>
+                                    <option value="3">3 - {{ kriteria_list[i]['kode'] }} {{ kriteria_list[i]['nama'] }} Sedikit Lebih Penting</option>
+                                    <option value="1" selected>1 - Sama Penting</option>
+                                    <option value="0.333333">1/3 - {{ kriteria_list[j]['kode'] }} {{ kriteria_list[j]['nama'] }} Sedikit Lebih Penting</option>
+                                    <option value="0.2">1/5 - {{ kriteria_list[j]['kode'] }} {{ kriteria_list[j]['nama'] }} Lebih Penting</option>
+                                    <option value="0.142857">1/7 - {{ kriteria_list[j]['kode'] }} {{ kriteria_list[j]['nama'] }} Sangat Lebih Penting</option>
+                                    <option value="0.111111">1/9 - {{ kriteria_list[j]['kode'] }} {{ kriteria_list[j]['nama'] }} Mutlak Lebih Penting</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <span class="badge bg-success px-3 py-2" style="background-color: #92C130 !important;">
+                                    {{ kriteria_list[j]['kode'] }} {{ kriteria_list[j]['nama'] }}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+
+            <!-- BAGIAN 2: PERBANDINGAN ANTAR SUBKRITERIA PADA MASING-MASING KRITERIA -->
+            {% for k_idx in range(n) %}
+                {% set k = kriteria_list[k_idx] %}
+                {% set subs = k['subkriteria'] %}
+                <div class="custom-card sub-card">
+                    <h5 class="fw-bold mb-1" style="color: #183A82;">
+                        <i class="fa-solid fa-diagram-project me-2" style="color: #92C130;"></i>Bagian 2.{{ k_idx + 1 }}: Perbandingan Subkriteria — {{ k['kode'] }} {{ k['nama'] }}
+                    </h5>
+                    <p class="text-muted small mb-4">Bandingkan tingkat kepentingan antar indikator subkriteria di dalam <strong>{{ k['kode'] }} {{ k['nama'] }}</strong>.</p>
+
+                    {% for i in range(subs|length) %}
+                        {% for j in range(i + 1, subs|length) %}
+                        <div class="pair-row">
+                            <div class="row align-items-center g-3">
+                                <div class="col-md-4">
+                                    <div class="sub-badge-left">
+                                        <strong>{{ subs[i]['kode'] }}</strong><br>
+                                        <span class="fw-normal small">{{ subs[i]['nama'] }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <select name="saaty_s{{ k_idx }}_{{ i }}_{{ j }}" class="form-select text-center fw-semibold" required>
+                                        <option value="9">9 - {{ subs[i]['kode'] }} Mutlak Lebih Penting</option>
+                                        <option value="7">7 - {{ subs[i]['kode'] }} Sangat Lebih Penting</option>
+                                        <option value="5">5 - {{ subs[i]['kode'] }} Lebih Penting</option>
+                                        <option value="3">3 - {{ subs[i]['kode'] }} Sedikit Lebih Penting</option>
+                                        <option value="1" selected>1 - Sama Penting</option>
+                                        <option value="0.333333">1/3 - {{ subs[j]['kode'] }} Sedikit Lebih Penting</option>
+                                        <option value="0.2">1/5 - {{ subs[j]['kode'] }} Lebih Penting</option>
+                                        <option value="0.142857">1/7 - {{ subs[j]['kode'] }} Sangat Lebih Penting</option>
+                                        <option value="0.111111">1/9 - {{ subs[j]['kode'] }} Mutlak Lebih Penting</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="sub-badge-right">
+                                        <strong>{{ subs[j]['kode'] }}</strong><br>
+                                        <span class="fw-normal small">{{ subs[j]['nama'] }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% endfor %}
+                </div>
+            {% endfor %}
+
+            <div class="d-flex justify-content-between align-items-center mt-4 mb-5">
+                <a href="/customer/buat-pr" class="btn btn-outline-secondary fw-semibold px-4 py-2 rounded-pill">
+                    <i class="fa-solid fa-arrow-left me-1"></i> Kembali ke Halaman 1
+                </a>
+                <button type="submit" class="btn btn-primary fw-semibold px-4 py-3 rounded-pill shadow-sm" style="background-color: #183A82; border: none;">
+                    <i class="fa-solid fa-paper-plane me-2"></i> Kirim Pengajuan PR & Hitung Bobot AHP
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

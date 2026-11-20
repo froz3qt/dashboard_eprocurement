@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat PR (Step 1) - E-Procurement</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='navbar_anim.css') }}">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8F9FA; color: #333; }
+        .navbar-custom { background-color: #183A82; padding: 15px 20px; }
+        .navbar-brand { font-size: 20px; font-weight: 800; color: #ffffff !important; }
+        .nav-link { color: #ffffff !important; font-weight: 600; font-size: 15px; }
+        .dropdown-menu { border: none; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .dropdown-item { font-weight: 500; font-size: 14px; padding: 10px 20px; }
+        .dropdown-header { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #9ca3af; }
+        .main-content { padding: 40px 20px; max-width: 900px; margin: 0 auto; }
+        .section-card { background: white; border-radius: 15px; box-shadow: 0 4px 20px rgba(0,0,0,0.04); padding: 28px; margin-bottom: 24px; border-left: 5px solid #183A82; }
+        .section-card.accent-green { border-left-color: #92C130; }
+        .section-card.accent-red { border-left-color: #DF2028; }
+        .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid #EEF2F6; }
+        .section-badge { width: 32px; height: 32px; border-radius: 8px; background-color: rgba(24, 58, 130, 0.1); color: #183A82; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+        .section-title { font-size: 16px; font-weight: 700; color: #183A82; margin: 0; }
+        .modal-content-custom { border: none; border-radius: 20px; box-shadow: 0 20px 50px rgba(24, 58, 130, 0.18); }
+        .warning-icon-circle { width: 68px; height: 68px; background-color: rgba(223, 32, 40, 0.12); color: #DF2028; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 18px auto; }
+    </style>
+</head>
+<body>
+
+    {% include 'navbar.html' %}
+
+    <div class="main-content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <span class="badge bg-primary px-3 py-1 mb-2" style="background-color: #183A82 !important;">Halaman 1 dari 2</span>
+                <h4 class="fw-bold mb-0" style="color: #183A82;">Form Pengajuan Purchase Requisition (PR)</h4>
+            </div>
+        </div>
+
+        <form action="/customer/buat-pr" method="POST" id="formPr">
+            <div class="section-card">
+                <div class="section-header">
+                    <div class="section-badge">1</div>
+                    <h5 class="section-title">Informasi Umum Pengajuan</h5>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-12">
+                        <label class="form-label fw-semibold">Judul Pengadaan</label>
+                        <input type="text" name="judul_pengadaan" class="form-control track-input" value="{{ draft.get('judul_pengadaan', '') }}" placeholder="Contoh: Pengadaan 15 Unit Laptop Operasional Divisi IT" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Unit / Divisi Pemohon</label>
+                        <input type="text" name="unit_pemohon" class="form-control track-input" value="{{ draft.get('unit_pemohon', '') }}" placeholder="Contoh: Divisi Logistik & Gudang" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Kategori Pengadaan</label>
+                        <select name="kategori_pengadaan" class="form-select track-input" required>
+                            <option value="" disabled {% if not draft.get('kategori_pengadaan') %}selected{% endif %}>-- Pilih Kategori --</option>
+                            <option value="Perangkat IT & Elektronik" {% if draft.get('kategori_pengadaan') == 'Perangkat IT & Elektronik' %}selected{% endif %}>Perangkat IT & Elektronik</option>
+                            <option value="Perlengkapan Kantor (ATK)" {% if draft.get('kategori_pengadaan') == 'Perlengkapan Kantor (ATK)' %}selected{% endif %}>Perlengkapan Kantor (ATK)</option>
+                            <option value="Mesin & Peralatan Teknis" {% if draft.get('kategori_pengadaan') == 'Mesin & Peralatan Teknis' %}selected{% endif %}>Mesin & Peralatan Teknis</option>
+                            <option value="Jasa Konsultan / Pemeliharaan" {% if draft.get('kategori_pengadaan') == 'Jasa Konsultan / Pemeliharaan' %}selected{% endif %}>Jasa Konsultan / Pemeliharaan</option>
+                            <option value="Logistik & Bahan Baku" {% if draft.get('kategori_pengadaan') == 'Logistik & Bahan Baku' %}selected{% endif %}>Logistik & Bahan Baku</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card accent-green">
+                <div class="section-header">
+                    <div class="section-badge" style="background-color: rgba(146, 193, 48, 0.15); color: #6a8f1d;">2</div>
+                    <h5 class="section-title">Jadwal Pengajuan & Target Kebutuhan</h5>
+                </div>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Tanggal Pengajuan</label>
+                        <input type="date" name="tanggal_pr" class="form-control track-input" value="{{ draft.get('tanggal_pr', '') }}" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Target Tanggal Dibutuhkan</label>
+                        <input type="date" name="tanggal_dibutuhkan" class="form-control track-input" value="{{ draft.get('tanggal_dibutuhkan', '') }}" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card accent-red">
+                <div class="section-header">
+                    <div class="section-badge" style="background-color: rgba(223, 32, 40, 0.12); color: #DF2028;">3</div>
+                    <h5 class="section-title">Rincian Kuantitas, Estimasi Anggaran & Spesifikasi</h5>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Jumlah Kuantitas</label>
+                        <input type="number" name="jumlah_kuantitas" min="1" value="{{ draft.get('jumlah_kuantitas', 1) }}" class="form-control track-input" required>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Satuan</label>
+                        <select name="satuan" class="form-select track-input" required>
+                            <option value="Unit" {% if draft.get('satuan') == 'Unit' %}selected{% endif %}>Unit</option>
+                            <option value="Paket" {% if draft.get('satuan') == 'Paket' %}selected{% endif %}>Paket</option>
+                            <option value="Box / Dus" {% if draft.get('satuan') == 'Box / Dus' %}selected{% endif %}>Box / Dus</option>
+                            <option value="Set" {% if draft.get('satuan') == 'Set' %}selected{% endif %}>Set</option>
+                            <option value="Lisensi" {% if draft.get('satuan') == 'Lisensi' %}selected{% endif %}>Lisensi</option>
+                            <option value="Jasa / Proyek" {% if draft.get('satuan') == 'Jasa / Proyek' %}selected{% endif %}>Jasa / Proyek</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Estimasi Total Anggaran (Rp)</label>
+                        <input type="number" name="estimasi_anggaran" min="0" step="1000" value="{{ draft.get('estimasi_anggaran', '')|int if draft.get('estimasi_anggaran') else '' }}" placeholder="Contoh: 15000000" class="form-control track-input" required>
+                    </div>
+                </div>
+                <div>
+                    <label class="form-label fw-semibold">Uraian Spesifikasi Teknis & Tujuan Pengadaan</label>
+                    <textarea name="deskripsi_kebutuhan" rows="4" class="form-control track-input" placeholder="Jelaskan spesifikasi detail barang/jasa yang diminta, standar kualitas minimum, dan alasan kebutuhan..." required>{{ draft.get('deskripsi_kebutuhan', '') }}</textarea>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <button type="submit" class="btn btn-primary fw-semibold px-4 py-3 rounded-pill shadow-sm" style="background-color: #183A82; border: none;">
+                    Lanjut ke Penilaian Kriteria (Skala Saaty) <i class="fa-solid fa-arrow-right ms-2"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="modal fade" id="exitConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" style="max-width: 420px;">
+            <div class="modal-content modal-content-custom p-4 text-center">
+                <div class="modal-body p-2">
+                    <div class="warning-icon-circle"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <h5 class="fw-bold mb-2" style="color: #183A82;">Apakah Anda yakin ingin keluar?</h5>
+                    <p class="text-muted mb-4" style="font-size: 14px; line-height: 1.6;">
+                        Data pengajuan PR yang sedang Anda isi belum disimpan dan akan hilang jika Anda meninggalkan halaman ini.
+                    </p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-light fw-semibold px-4 py-2 rounded-pill border" data-bs-dismiss="modal" style="font-size: 14px;">Batal, Lanjut Isi</button>
+                        <button type="button" id="btnConfirmLeave" class="btn fw-semibold px-4 py-2 rounded-pill text-white" style="background-color: #DF2028; font-size: 14px;">Ya, Keluar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let isFormDirty = false;
+        let isSubmitting = false;
+        let targetUrl = '/dashboard';
+        const form = document.getElementById('formPr');
+        const exitModal = new bootstrap.Modal(document.getElementById('exitConfirmModal'));
+        const btnConfirmLeave = document.getElementById('btnConfirmLeave');
+
+        document.querySelectorAll('.track-input').forEach(el => {
+            el.addEventListener('input', () => { if (!isFormDirty) { isFormDirty = true; window.history.pushState({ formDirty: true }, ''); } });
+            el.addEventListener('change', () => { if (!isFormDirty) { isFormDirty = true; window.history.pushState({ formDirty: true }, ''); } });
+        });
+
+        form.addEventListener('submit', () => { isSubmitting = true; });
+
+        document.querySelectorAll('.nav-guard').forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (isFormDirty && !isSubmitting) {
+                    e.preventDefault();
+                    targetUrl = this.getAttribute('href');
+                    exitModal.show();
+                }
+            });
+        });
+
+        window.addEventListener('popstate', function() {
+            if (isFormDirty && !isSubmitting) {
+                window.history.pushState({ formDirty: true }, '');
+                targetUrl = '/customer/my-pr';
+                exitModal.show();
+            }
+        });
+
+        btnConfirmLeave.addEventListener('click', () => { isFormDirty = false; window.location.href = targetUrl; });
+    </script>
+</body>
+</html>

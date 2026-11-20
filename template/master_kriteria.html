@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Kriteria AHP - E-Procurement</title>
+    
+    <!-- Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8F9FA;
+            color: #333333;
+        }
+
+        /* Top Navbar */
+        .navbar-custom {
+            background-color: #183A82; 
+            padding: 15px 20px;
+        }
+        .navbar-brand {
+            font-size: 20px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: white !important;
+        }
+        .nav-link {
+            color: rgba(255,255,255,0.8) !important;
+            font-weight: 500;
+            font-size: 15px;
+            padding: 8px 16px !important;
+            border-radius: 8px;
+        }
+        .dropdown-menu {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .dropdown-item {
+            font-weight: 500;
+            font-size: 14px;
+            padding: 10px 20px;
+        }
+        .dropdown-item:hover {
+            background-color: #f8f9fa;
+            color: #183A82;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 20px;
+            max-width: 950px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .page-title {
+            font-size: 14px;
+            color: #6c757d;
+            margin: 0;
+        }
+        .page-title span {
+            color: #183A82;
+            font-weight: 700;
+            font-size: 22px;
+            display: block;
+            margin-top: 5px;
+        }
+
+        /* Card Container */
+        .custom-card {
+            background: white;
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+            padding: 30px;
+        }
+
+        /* Tabel Kriteria */
+        .table-kriteria th {
+            background-color: #F8F9FA;
+            color: #183A82;
+            font-weight: 700;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+        .table-kriteria td {
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+        .btn-custom-primary {
+            background-color: #183A82;
+            color: white;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 8px;
+            border: none;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background-color 0.2s;
+        }
+        .btn-custom-primary:hover {
+            background-color: #11295C;
+            color: white;
+        }
+        .btn-delete {
+            background-color: #FEE2E6;
+            color: #DF2028;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            font-size: 12px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .btn-delete:hover {
+            background-color: #DF2028;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top shadow-sm">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="/dashboard">
+                <i class="fa-solid fa-cart-flatbed me-2"></i> E-PROCUREMENT
+            </a>
+            
+            <div class="collapse navbar-collapse" id="topMenu">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard"><i class="fa-solid fa-house me-1"></i> Dashboard</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item">
+                        <span class="text-white fw-semibold"><i class="fa-solid fa-circle-user me-1"></i> {{ session['employee_name'] }} (Manager)</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+        
+        <!-- Notifikasi Flash -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ 'success' if category == 'success' else 'danger' }} alert-dismissible fade show mb-4 shadow-sm" role="alert">
+                        <i class="fa-solid fa-circle-info me-2"></i> {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="page-header">
+            <div>
+                <p class="page-title">Master Data / AHP Criteria<span>Kelola Parameter Kriteria</span></p>
+            </div>
+            <!-- Tombol yang memicu modal pop-up tambah kriteria -->
+            <button type="button" class="btn-custom-primary" data-bs-toggle="modal" data-bs-target="#addModal">
+                <i class="fa-solid fa-plus me-2"></i> Tambah Kriteria
+            </button>
+        </div>
+
+        <div class="custom-card">
+            <div class="table-responsive">
+                <table class="table table-hover table-kriteria align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th width="15%" class="text-center">ID Kriteria</th>
+                            <th width="45%">Nama Kriteria Pengadaan</th>
+                            <th width="30%">Keterangan</th>
+                            <th width="10%" class="text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if data %}
+                            {% for row in data %}
+                            <tr>
+                                <td class="text-center fw-bold text-secondary">#{{ row[0] }}</td>
+                                <td class="fw-semibold text-dark">{{ row[1] }}</td>
+                                <td class="text-muted">Parameter penilaian AHP</td>
+                                <td class="text-center">
+                                    <a href="/manager/master-kriteria/delete/{{ row[0] }}" class="btn-delete" onclick="return confirm('Yakin ingin menghapus kriteria ini?')">
+                                        <i class="fa-solid fa-trash-can me-1"></i> Hapus
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center py-4 text-muted">Belum ada data kriteria yang tersimpan di database.</td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MODAL TAMBAH KRITERIA -->
+    <div class="modal fade" id="addModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title fw-bold" style="color: #183A82; font-size: 16px;">
+                        <i class="fa-solid fa-circle-plus me-2"></i> Tambah Kriteria Baru
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="/manager/master-kriteria/add" method="POST">
+                    <div class="modal-body p-4">
+                        <div class="mb-3">
+                            <label for="nama_kriteria" class="form-label fw-semibold" style="font-size: 13px;">Nama Kriteria Pengadaan</label>
+                            <input type="text" class="form-control" id="nama_kriteria" name="nama_kriteria" placeholder="Contoh: Fleksibilitas Pembayaran" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer bg-light border-0">
+                        <button type="button" class="btn btn-secondary btn-sm px-3" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary btn-sm px-4" style="background-color: #183A82; border: none;">Simpan Kriteria</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

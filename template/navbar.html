@@ -1,0 +1,60 @@
+<nav class="navbar navbar-expand-lg navbar-custom sticky-top shadow-sm">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand nav-guard" href="/dashboard">
+            <i class="fa-solid fa-cart-flatbed me-2"></i> E-PROCUREMENT
+        </a>
+
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#topMenu">
+            <i class="fa-solid fa-bars text-white fs-4"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="topMenu">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-2">
+                <li class="nav-item">
+                    <a class="nav-link nav-guard" href="/dashboard">Dashboard</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                        Menu Aksi
+                    </a>
+                    <ul class="dropdown-menu">
+                        {% if session['id_role'] == 101 %}
+                            <li><a class="dropdown-item nav-guard" href="/admin/manage-users"><i class="fa-solid fa-users-gear me-2" style="color:#183A82;"></i>Kelola Akun & Peran</a></li>
+                            <li><a class="dropdown-item nav-guard" href="/ahp/histori"><i class="fa-solid fa-folder-open me-2" style="color:#92C130;"></i>Histori PR Terverifikasi</a></li>
+                        {% elif session['id_role'] == 102 %}
+                            <li><a class="dropdown-item nav-guard" href="/staff/verifikasi-pr"><i class="fa-solid fa-clipboard-check me-2" style="color:#DF2028;"></i>Review PR & Prioritas Kriteria</a></li>
+                            <li><a class="dropdown-item nav-guard" href="/ahp/histori"><i class="fa-solid fa-clock-rotate-left me-2" style="color:#92C130;"></i>Histori Pembobotan PR</a></li>
+                        {% elif session['id_role'] == 103 %}
+                            <li><a class="dropdown-item nav-guard" href="/customer/buat-pr"><i class="fa-solid fa-file-circle-plus me-2" style="color:#183A82;"></i>Buat Pengajuan PR & Saaty</a></li>
+                            <li><a class="dropdown-item nav-guard" href="/customer/my-pr"><i class="fa-solid fa-list-check me-2" style="color:#92C130;"></i>Pantau Status PR</a></li>
+                        {% endif %}
+                    </ul>
+                </li>
+
+                {% if session['id_role'] == 101 %}
+                <li class="nav-item">
+                    <a class="nav-link nav-guard" href="/ahp/histori">Histori PR Terverifikasi</a>
+                </li>
+                {% elif session['id_role'] == 102 %}
+                <li class="nav-item">
+                    <a class="nav-link nav-guard" href="/ahp/histori">Histori AHP</a>
+                </li>
+                {% endif %}
+            </ul>
+
+            <ul class="navbar-nav align-items-center">
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown">
+                        <i class="fa-solid fa-circle-user fs-4"></i>
+                        <span style="font-weight: 600;">{{ session['employee_name'] }}</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end mt-2">
+                        <li><h6 class="dropdown-header">Pengaturan Akun</h6></li>
+                        <li><a class="dropdown-item text-danger fw-bold nav-guard" href="/logout"><i class="fa-solid fa-right-from-bracket me-2"></i> Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
