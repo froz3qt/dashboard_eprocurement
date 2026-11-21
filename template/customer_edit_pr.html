@@ -37,7 +37,7 @@
             <div class="text-dark" style="font-size: 14px;">{{ pr[11] }}</div>
         </div>
 
-        <form action="/customer/edit-pr/{{ pr[0] }}" method="POST">
+        <form action="/customer/edit-pr/{{ pr[0] }}" method="POST" id="formEditPr">
             <div class="section-card">
                 <div class="section-header"><h5 class="section-title">1. Informasi Umum Pengajuan</h5></div>
                 <div class="row g-3">
@@ -96,7 +96,10 @@
                     </div>
                     <div class="col-md-4">
                         <label class="form-label fw-semibold">Estimasi Total Anggaran (Rp)</label>
-                        <input type="number" name="estimasi_anggaran" min="0" step="1000" class="form-control" value="{{ pr[6]|int }}" required>
+                        <div class="input-group">
+                            <span class="input-group-text fw-semibold">Rp</span>
+                            <input type="text" id="estimasi_anggaran" name="estimasi_anggaran" inputmode="numeric" class="form-control" value="{{ '{:,.0f}'.format(pr[6]|int).replace(',', '.') if pr[6] else '' }}" placeholder="Contoh: 15.000.000" required>
+                        </div>
                     </div>
                 </div>
                 <div>
@@ -182,6 +185,33 @@
             </div>
         </form>
     </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const formEditPr = document.getElementById('formEditPr');
+        const inputAnggaran = document.getElementById('estimasi_anggaran');
+
+        function formatRibuan(angka) {
+            const bersih = angka.replace(/\D/g, '');
+            return bersih.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        if (inputAnggaran) {
+            if (inputAnggaran.value) {
+                inputAnggaran.value = formatRibuan(inputAnggaran.value);
+            }
+            inputAnggaran.addEventListener('input', function () {
+                this.value = formatRibuan(this.value);
+            });
+        }
+
+        if (formEditPr) {
+            formEditPr.addEventListener('submit', function () {
+                if (inputAnggaran) {
+                    inputAnggaran.value = inputAnggaran.value.replace(/\./g, '');
+                }
+            });
+        }
+    </script>
 </body>
 </html>

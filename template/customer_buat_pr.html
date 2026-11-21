@@ -108,7 +108,10 @@
                     </div>
                     <div class="col-md-4">
                         <label class="form-label fw-semibold">Estimasi Total Anggaran (Rp)</label>
-                        <input type="number" name="estimasi_anggaran" min="0" step="1000" value="{{ draft.get('estimasi_anggaran', '')|int if draft.get('estimasi_anggaran') else '' }}" placeholder="Contoh: 15000000" class="form-control track-input" required>
+                        <div class="input-group">
+                            <span class="input-group-text fw-semibold">Rp</span>
+                            <input type="text" id="estimasi_anggaran" name="estimasi_anggaran" inputmode="numeric" value="{{ '{:,.0f}'.format(draft.get('estimasi_anggaran')|int).replace(',', '.') if draft.get('estimasi_anggaran') else '' }}" placeholder="Contoh: 15.000.000" class="form-control track-input" required>
+                        </div>
                     </div>
                 </div>
                 <div>
@@ -149,15 +152,35 @@
         let isSubmitting = false;
         let targetUrl = '/dashboard';
         const form = document.getElementById('formPr');
+        const inputAnggaran = document.getElementById('estimasi_anggaran');
         const exitModal = new bootstrap.Modal(document.getElementById('exitConfirmModal'));
         const btnConfirmLeave = document.getElementById('btnConfirmLeave');
+
+        function formatRibuan(angka) {
+            const bersih = angka.replace(/\D/g, '');
+            return bersih.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+
+        if (inputAnggaran) {
+            if (inputAnggaran.value) {
+                inputAnggaran.value = formatRibuan(inputAnggaran.value);
+            }
+            inputAnggaran.addEventListener('input', function () {
+                this.value = formatRibuan(this.value);
+            });
+        }
 
         document.querySelectorAll('.track-input').forEach(el => {
             el.addEventListener('input', () => { if (!isFormDirty) { isFormDirty = true; window.history.pushState({ formDirty: true }, ''); } });
             el.addEventListener('change', () => { if (!isFormDirty) { isFormDirty = true; window.history.pushState({ formDirty: true }, ''); } });
         });
 
-        form.addEventListener('submit', () => { isSubmitting = true; });
+        form.addEventListener('submit', () => {
+            isSubmitting = true;
+            if (inputAnggaran) {
+                inputAnggaran.value = inputAnggaran.value.replace(/\./g, '');
+            }
+        });
 
         document.querySelectorAll('.nav-guard').forEach(link => {
             link.addEventListener('click', function(e) {
