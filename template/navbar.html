@@ -1,60 +1,156 @@
-<nav class="navbar navbar-expand-lg navbar-custom sticky-top shadow-sm">
-    <div class="container-fluid px-4">
-        <a class="navbar-brand nav-guard" href="/dashboard">
-            <i class="fa-solid fa-cart-flatbed me-2"></i> E-PROCUREMENT
+<nav class="navbar navbar-expand-lg navbar-custom shadow-sm sticky-top">
+    <div class="container-fluid px-3 px-lg-4">
+        <a class="navbar-brand d-flex align-items-center gap-2 nav-guard" href="{{ url_for('dashboard') }}">
+            <i class="fa-solid fa-layer-group" style="color: #92C130;"></i>
+            <span>E-Procurement AHP</span>
         </a>
 
-        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#topMenu">
-            <i class="fa-solid fa-bars text-white fs-4"></i>
+        <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+            <i class="fa-solid fa-bars fs-4"></i>
         </button>
 
-        <div class="collapse navbar-collapse" id="topMenu">
-            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-2">
+        <div class="collapse navbar-collapse" id="navbarMain">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4 gap-lg-2">
                 <li class="nav-item">
-                    <a class="nav-link nav-guard" href="/dashboard">Dashboard</a>
-                </li>
-
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
-                        Menu Aksi
+                    <a class="nav-link nav-guard {% if request.endpoint == 'dashboard' %}active fw-bold{% endif %}" href="{{ url_for('dashboard') }}">
+                        <i class="fa-solid fa-gauge-high me-1"></i> Dashboard
                     </a>
-                    <ul class="dropdown-menu">
-                        {% if session['id_role'] == 101 %}
-                            <li><a class="dropdown-item nav-guard" href="/admin/manage-users"><i class="fa-solid fa-users-gear me-2" style="color:#183A82;"></i>Kelola Akun & Peran</a></li>
-                            <li><a class="dropdown-item nav-guard" href="/ahp/histori"><i class="fa-solid fa-folder-open me-2" style="color:#92C130;"></i>Histori PR Terverifikasi</a></li>
-                        {% elif session['id_role'] == 102 %}
-                            <li><a class="dropdown-item nav-guard" href="/staff/verifikasi-pr"><i class="fa-solid fa-clipboard-check me-2" style="color:#DF2028;"></i>Review PR & Prioritas Kriteria</a></li>
-                            <li><a class="dropdown-item nav-guard" href="/ahp/histori"><i class="fa-solid fa-clock-rotate-left me-2" style="color:#92C130;"></i>Histori Pembobotan PR</a></li>
-                        {% elif session['id_role'] == 103 %}
-                            <li><a class="dropdown-item nav-guard" href="/customer/buat-pr"><i class="fa-solid fa-file-circle-plus me-2" style="color:#183A82;"></i>Buat Pengajuan PR & Saaty</a></li>
-                            <li><a class="dropdown-item nav-guard" href="/customer/my-pr"><i class="fa-solid fa-list-check me-2" style="color:#92C130;"></i>Pantau Status PR</a></li>
-                        {% endif %}
-                    </ul>
                 </li>
 
-                {% if session['id_role'] == 101 %}
+                <!-- Menu Khusus Customer (Role 103) -->
+                {% if session.get('id_role') == 103 %}
                 <li class="nav-item">
-                    <a class="nav-link nav-guard" href="/ahp/histori">Histori PR Terverifikasi</a>
+                    <a class="nav-link nav-guard {% if request.endpoint in ['buat_pr', 'buat_pr_saaty'] %}active fw-bold{% endif %}" href="{{ url_for('buat_pr') }}">
+                        <i class="fa-solid fa-file-circle-plus me-1"></i> Buat PR Baru
+                    </a>
                 </li>
-                {% elif session['id_role'] == 102 %}
                 <li class="nav-item">
-                    <a class="nav-link nav-guard" href="/ahp/histori">Histori AHP</a>
+                    <a class="nav-link nav-guard {% if request.endpoint in ['customer_my_pr', 'edit_pr'] %}active fw-bold{% endif %}" href="{{ url_for('customer_my_pr') }}">
+                        <i class="fa-solid fa-folder-open me-1"></i> Pengajuan PR Saya
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- Menu Khusus Staf Procurement (Role 102) -->
+                {% if session.get('id_role') == 102 %}
+                <li class="nav-item">
+                    <a class="nav-link nav-guard {% if request.endpoint == 'staff_verifikasi_pr' %}active fw-bold{% endif %}" href="{{ url_for('staff_verifikasi_pr') }}">
+                        <i class="fa-solid fa-clipboard-check me-1"></i> Verifikasi PR
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- Menu Khusus Staf Procurement (102) & Admin (101) -->
+                {% if session.get('id_role') in [101, 102] %}
+                <li class="nav-item">
+                    <a class="nav-link nav-guard {% if request.endpoint in ['histori_ahp', 'hasil_ahp_pr'] %}active fw-bold{% endif %}" href="{{ url_for('histori_ahp') }}">
+                        <i class="fa-solid fa-clock-rotate-left me-1"></i> Histori & Hasil AHP
+                    </a>
+                </li>
+                {% endif %}
+
+                <!-- Menu Khusus Admin (Role 101) -->
+                {% if session.get('id_role') == 101 %}
+                <li class="nav-item">
+                    <a class="nav-link nav-guard {% if request.endpoint == 'manage_users' %}active fw-bold{% endif %}" href="{{ url_for('manage_users') }}">
+                        <i class="fa-solid fa-users-gear me-1"></i> Kelola Pengguna
+                    </a>
                 </li>
                 {% endif %}
             </ul>
 
-            <ul class="navbar-nav align-items-center">
+            <!-- Profil Pengguna & Logout -->
+            <ul class="navbar-nav ms-auto">
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown">
-                        <i class="fa-solid fa-circle-user fs-4"></i>
-                        <span style="font-weight: 600;">{{ session['employee_name'] }}</span>
+                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background-color: #92C130; color: #183A82; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px;">
+                            {{ session.get('employee_name', 'U')[0]|upper }}
+                        </div>
+                        <div class="text-start lh-1">
+                            <div style="font-size: 13.5px; font-weight: 700;">{{ session.get('employee_name', session.get('username')) }}</div>
+                            <small style="font-size: 11px; color: #cbd5e1;">
+                                {% if session.get('id_role') == 101 %}Administrator
+                                {% elif session.get('id_role') == 102 %}Staf Procurement
+                                {% elif session.get('id_role') == 103 %}Customer / Pemohon
+                                {% endif %}
+                            </small>
+                        </div>
                     </a>
-                    <ul class="dropdown-menu dropdown-menu-end mt-2">
-                        <li><h6 class="dropdown-header">Pengaturan Akun</h6></li>
-                        <li><a class="dropdown-item text-danger fw-bold nav-guard" href="/logout"><i class="fa-solid fa-right-from-bracket me-2"></i> Logout</a></li>
+                    <ul class="dropdown-menu dropdown-menu-end mt-2" aria-labelledby="userDropdown">
+                        <li><h6 class="dropdown-header">Akun ({{ session.get('username') }})</h6></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li>
+                            <a class="dropdown-item text-danger fw-semibold nav-guard" href="{{ url_for('logout') }}">
+                                <i class="fa-solid fa-right-from-bracket me-2"></i> Logout
+                            </a>
+                        </li>
                     </ul>
                 </li>
             </ul>
         </div>
     </div>
 </nav>
+
+<!-- Modal Pop-Up Auto Logout Karena Idle 5 Menit -->
+<div class="modal fade" id="idleTimeoutModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 420px;">
+        <div class="modal-content border-0 p-4 text-center" style="border-radius: 20px; box-shadow: 0 20px 50px rgba(24, 58, 130, 0.25);">
+            <div class="modal-body p-2">
+                <div style="width: 68px; height: 68px; background-color: rgba(223, 32, 40, 0.12); color: #DF2028; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 0 auto 18px auto;">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+                <h5 class="fw-bold mb-2" style="color: #183A82;">Sesi Anda Telah Berakhir</h5>
+                <p class="text-muted mb-4" style="font-size: 14.5px; line-height: 1.6;">
+                    Anda telah logout karena tidak ada aktivitas, silahkan login kembali.
+                </p>
+                <a href="{{ url_for('logout_timeout') }}" class="btn fw-semibold px-4 py-2 rounded-pill text-white w-100 shadow-sm" style="background-color: #183A82; font-size: 14px;">
+                    <i class="fa-solid fa-right-to-bracket me-2"></i> Login Kembali
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const BATAS_IDLE_MS = 5 * 60 * 1000; // 5 menit (300.000 ms)
+    let idleTimer;
+    let sudahTimeout = false;
+
+    function tampilkanPopUpLogout() {
+        sudahTimeout = true;
+
+        // Nonaktifkan guard "yakin ingin keluar?" di halaman Buat PR agar tidak bentrok
+        if (typeof isFormDirty !== "undefined") {
+            isFormDirty = false;
+        }
+
+        // Hapus session di server secara otomatis di latar belakang
+        fetch("{{ url_for('logout_timeout') }}", { method: "GET" }).catch(() => {});
+
+        // Tampilkan Pop-Up Modal Bootstrap
+        const modalEl = document.getElementById("idleTimeoutModal");
+        if (modalEl && typeof bootstrap !== "undefined") {
+            const timeoutModal = new bootstrap.Modal(modalEl);
+            timeoutModal.show();
+        } else {
+            alert("Anda telah logout karena tidak ada aktivitas, silahkan login kembali");
+            window.location.href = "{{ url_for('logout_timeout') }}";
+        }
+    }
+
+    function resetIdleTimer() {
+        if (sudahTimeout) return;
+        clearTimeout(idleTimer);
+        idleTimer = setTimeout(tampilkanPopUpLogout, BATAS_IDLE_MS);
+    }
+
+    // Aktivitas yang me-reset timer 5 menit
+    ["mousemove", "mousedown", "keypress", "scroll", "touchstart", "click"].forEach(function (evt) {
+        document.addEventListener(evt, resetIdleTimer, { passive: true });
+    });
+
+    // Jalankan timer pertama kali saat halaman terbuka
+    resetIdleTimer();
+});
+</script>

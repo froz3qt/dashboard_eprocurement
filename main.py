@@ -1,6 +1,7 @@
 import os
 import json
 import hashlib
+from datetime import timedelta
 import pymysql
 from flask import Flask, render_template, request, session, redirect, url_for, flash
 
@@ -15,6 +16,11 @@ app = Flask(
     static_folder=os.path.join(BASE_DIR, 'static')
 )
 app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'supersecretkey_ahp_vendor')
+app.config['PERMANENT_SESSION_LIFETIME'] = timedelta(minutes=5)
+
+@app.before_request
+def cek_session_timeout():
+    session.permanent = True
 
 def get_db():
     return MySQLdb.connect(
@@ -200,10 +206,55 @@ def login():
 
     return render_template('login.html')
 
+@app.route('/forgot-password', methods=['GET', 'POST'])
+def forgot_password():
+    if request.method == 'POST':
+        username = request.form['username'].strip()
+        employee_name = request.form['employee_name'].strip()
+        new_password = request.form['new_password']
+        confirm_password = request.form['confirm_password']
+
+        if new_password != confirm_password:
+            flash('Konfirmasi password baru tidak sesuai!', 'danger')
+            return redirect(url_for('forgot_password'))
+
+        db = get_db()
+        cur = db.cursor()
+        cur.execute("""
+            SELECT u.id_user 
+            FROM user u
+            INNER JOIN employee e ON u.id_employee = e.id_employee
+            WHERE u.username = %s AND LOWER(e.employee_name) = LOWER(%s)
+        """, (username, employee_name))
+        user_found = cur.fetchone()
+
+        if not user_found:
+            cur.close()
+            db.close()
+            flash('Username dan Nama Lengkap tidak cocok atau tidak ditemukan!', 'danger')
+            return redirect(url_for('forgot_password'))
+
+        hashed_pw = hashlib.md5(new_password.encode()).hexdigest()
+        cur.execute("UPDATE user SET password = %s WHERE id_user = %s", (hashed_pw, user_found[0]))
+        db.commit()
+        cur.close()
+        db.close()
+
+        flash('Password berhasil diperbarui! Silakan login dengan password baru.', 'success')
+        return redirect(url_for('login'))
+
+    return render_template('forgot_password.html')
+
 @app.route('/logout')
 def logout():
     session.clear()
     return redirect(url_for('index'))
+
+@app.route('/logout-timeout')
+def logout_timeout():
+    session.clear()
+    flash('Anda telah logout karena tidak ada aktivitas, silahkan login kembali', 'warning')
+    return redirect(url_for('login'))
 
 # ========================================================
 # 2. DASHBOARD UTAMA (SEMUA USER: REAL-TIME PR & WORKFLOW)
